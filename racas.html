@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raças | Pacto Carmesim</title>
+<meta name="description" content="Vampiros e lobisomens no Pacto Carmesim: como virar, comandos, fraquezas, curas e kits de caçador.">
+<meta property="og:title" content="Raças | Pacto Carmesim">
+<meta property="og:description" content="Vampiros e lobisomens no Pacto Carmesim: como virar, comandos, fraquezas, curas e kits de caçador.">
+<meta property="og:image" content="capa.png">
+<meta name="theme-color" content="#5c0016">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="fundo font-sans text-stone-200 antialiased">
+<div id="progresso"></div>
+<canvas id="brasas" aria-hidden="true"></canvas>
+
+<header id="cabecalho" class="sticky top-0 z-50 border-b border-sangue-900/60 bg-noite-950/75 backdrop-blur-md transition-shadow">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+    <a href="index.html" class="flex shrink-0 items-center gap-2">
+      <img src="favicon.png" alt="" class="h-9 w-9 drop-shadow-[0_0_10px_rgba(247,45,80,.6)]">
+      <span class="font-display text-lg font-bold tracking-wide texto-ouro">Pacto Carmesim</span>
+    </a>
+    <ul class="hidden items-center gap-5 text-sm font-medium text-stone-300 xl:flex"><li><a href="index.html" class="nav-link  py-1 hover:text-sangue-200">Início</a></li><li><a href="comecar.html" class="nav-link  py-1 hover:text-sangue-200">Começar</a></li><li><a href="mundo.html" class="nav-link  py-1 hover:text-sangue-200">O Mundo</a></li><li><a href="racas.html" class="nav-link ativo py-1 hover:text-sangue-200">Raças</a></li><li><a href="slimefun.html" class="nav-link  py-1 hover:text-sangue-200">Slimefun</a></li><li><a href="sistemas.html" class="nav-link  py-1 hover:text-sangue-200">Sistemas</a></li><li><a href="nobreza.html" class="nav-link  py-1 hover:text-sangue-200">Nobreza</a></li><li><a href="votar.html" class="nav-link  py-1 hover:text-sangue-200">Votar</a></li><li><a href="comandos.html" class="nav-link  py-1 hover:text-sangue-200">Comandos</a></li><li><a href="regras.html" class="nav-link  py-1 hover:text-sangue-200">Regras</a></li></ul>
+    <div class="flex items-center gap-2">
+      <a href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener" class="botao botao-discord hidden items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-white sm:inline-flex"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Discord</a>
+      <button id="abrirMenu" class="rounded-lg border border-sangue-800 px-3 py-2 text-sm font-semibold xl:hidden" aria-label="Abrir menu">☰ Menu</button>
+    </div>
+  </nav>
+</header>
+<div id="veu" class="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm xl:hidden"></div>
+<aside id="gaveta" class="fixed right-0 top-0 z-[80] flex h-full w-80 max-w-[85vw] flex-col border-l border-sangue-900 bg-noite-950 p-5 xl:hidden" aria-label="Menu">
+  <div class="mb-4 flex items-center justify-between"><span class="font-display text-lg texto-ouro">Navegação</span><button id="fecharMenu" class="rounded-lg border border-sangue-800 px-3 py-1" aria-label="Fechar menu">✕</button></div>
+  <ul class="flex-1 space-y-1 overflow-y-auto"><li><a href="index.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Início<span class="text-sangue-500">›</span></a></li><li><a href="comecar.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Começar<span class="text-sangue-500">›</span></a></li><li><a href="mundo.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">O Mundo<span class="text-sangue-500">›</span></a></li><li><a href="racas.html" class="flex items-center justify-between rounded-lg px-4 py-3 bg-sangue-900/60 text-ouro-300">Raças<span class="text-sangue-500">›</span></a></li><li><a href="slimefun.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Slimefun<span class="text-sangue-500">›</span></a></li><li><a href="sistemas.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Sistemas<span class="text-sangue-500">›</span></a></li><li><a href="nobreza.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Nobreza<span class="text-sangue-500">›</span></a></li><li><a href="votar.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Votar<span class="text-sangue-500">›</span></a></li><li><a href="comandos.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Comandos<span class="text-sangue-500">›</span></a></li><li><a href="regras.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Regras<span class="text-sangue-500">›</span></a></li></ul>
+  <a href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener" class="botao botao-discord mt-4 flex items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold text-white"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Entrar no Discord</a>
+</aside>
+
+<main class="camada entrada">
+<section class="relative overflow-hidden border-b border-sangue-900/40">
+  <div class="grade absolute inset-0"></div>
+  <div class="relative mx-auto grid max-w-7xl items-center gap-8 px-4 py-14 md:grid-cols-[1fr_auto] md:py-20">
+    <div class="revelar">
+      <p class="text-sm font-semibold uppercase tracking-[.3em] text-sangue-400">Escolha seu lado</p>
+      <h1 class="mt-3 font-display text-4xl font-black leading-tight md:text-6xl"><span class="texto-brilho">Sangue ou lua cheia?</span></h1>
+      <p class="mt-4 max-w-2xl text-lg text-stone-300">Duas maldições, dois estilos de jogo. E, para quem prefere caçar, kits gratuitos de prata e fé.</p>
+    </div>
+    <div class="revelar hidden md:block" style="--d:150ms"><div class="lua pulsa mx-auto"></div></div>
+  </div>
+</section><section class="mx-auto max-w-7xl px-4 py-16"><div class="grid gap-6 lg:grid-cols-2">
+  <div class="cartao cartao-luz borda-viva revelar relative overflow-hidden rounded-3xl p-8"><div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-red-700/30 blur-3xl"></div>
+<p class="text-5xl">🧛</p><h2 class="mt-2 font-display text-4xl font-black texto-sangue">Vampiro</h2><p class="mt-2 text-stone-300">Força, velocidade e visão no escuro. Em troca, o sol queima e a sede nunca passa.</p>
+<div class="mt-6 space-y-5">
+<div><h4 class="text-xs font-semibold uppercase tracking-widest text-sangue-400">Como se tornar</h4><div class="mt-2 text-sm text-stone-300"><ul class="list-disc space-y-1 pl-5"><li>Ser atingido pelo <strong>Drácula</strong>: cada golpe tem 50% de chance de infectar.</li><li>Fazer o ritual num <strong>Altar das Trevas</strong>, levando as oferendas perto de um bloco de ouro.</li><li>Ser atacado por um vampiro que usou <code class="cmd">/v intend</code>, onde o PvP for permitido.</li></ul><p class="mt-2">A infecção avança enquanto você está online. Quando se completa, a transformação é certa.</p></div></div>
+<div><h4 class="text-xs font-semibold uppercase tracking-widest text-sangue-400">Comandos</h4><div class="mt-2 text-sm text-stone-300"><code class="cmd">/v show</code> sua condição · <code class="cmd">/v help</code> todos os comandos · <code class="cmd">/v bloodlust</code> fúria sanguinária · <code class="cmd">/v nightvision</code> visão noturna</div></div>
+<div><h4 class="text-xs font-semibold uppercase tracking-widest text-sangue-400">Fraquezas</h4><div class="mt-2 text-sm text-stone-300">O sol queima. <strong>Estacas de madeira</strong> e itens sagrados causam <strong>dano dobrado</strong>.</div></div>
+<div><h4 class="text-xs font-semibold uppercase tracking-widest text-sangue-400">Cura</h4><div class="mt-2 text-sm text-stone-300">Ainda infectado? Compre <strong>Água Benta</strong> com o Lucien (Shift + clique direito, C$ 1.000) e jogue-a aos seus pés. Já transformado? Só um <strong>Altar da Luz</strong> cura.</div></div>
+</div></div>
+  <div class="cartao cartao-luz borda-viva revelar relative overflow-hidden rounded-3xl p-8" style="--d:150ms"><div class="absolute -right-10 -top-10 h-48 w-48 rounded-full bg-amber-600/25 blur-3xl"></div>
+<p class="text-5xl">🐺</p><h2 class="mt-2 font-display text-4xl font-black texto-ouro">Lobisomem</h2><p class="mt-2 text-stone-300">A lua cheia desperta a fera. Cada transformação deixa você mais forte e mais selvagem.</p>
+<div class="mt-6 space-y-5">
+<div><h4 class="text-xs font-semibold uppercase tracking-widest text-sangue-400">Como se tornar</h4><div class="mt-2 text-sm text-stone-300">Mordidas de <strong>lobos selvagens</strong> ou de lobisomens podem passar a licantropia, mas nem sempre uma basta. Um lobisomem de maturidade 2 pode usar <code class="cmd">/ww intent</code> para morder onde o PvP for permitido.</div></div>
+<div><h4 class="text-xs font-semibold uppercase tracking-widest text-sangue-400">Maturidade</h4><div class="mt-2 text-sm text-stone-300"><div class="mt-1 grid grid-cols-3 gap-2 text-center text-xs"><div class="rounded-lg bg-black/30 p-2"><p class="font-display text-lg text-ouro-300">2</p>morder jogadores</div><div class="rounded-lg bg-black/30 p-2"><p class="font-display text-lg text-ouro-300">5</p>/ww track rastrear</div><div class="rounded-lg bg-black/30 p-2"><p class="font-display text-lg text-ouro-300">7</p>/ww transform</div></div><p class="mt-2">A transformação voluntária tem intervalo de 10 minutos.</p></div></div>
+<div><h4 class="text-xs font-semibold uppercase tracking-widest text-sangue-400">Comandos</h4><div class="mt-2 text-sm text-stone-300"><code class="cmd">/ww check SeuNick</code> · <code class="cmd">/ww clan</code> sua alcateia · <code class="cmd">/ww help</code> · <code class="cmd">/howl</code> · <code class="cmd">/growl</code></div></div>
+<div><h4 class="text-xs font-semibold uppercase tracking-widest text-sangue-400">Cura</h4><div class="mt-2 text-sm text-stone-300">O <strong>Elixir da Lua Serena</strong> com o Fenrir (Shift + clique direito, C$ 1.000). Beba e a fera se cala.</div></div>
+</div></div>
+</div></section><section class="scroll-mt-20 border-y border-sangue-900/40 bg-noite-950/50"><div class="mx-auto max-w-7xl px-4 py-16">
+  <div class="revelar"><p class="text-sm font-semibold uppercase tracking-[.25em] text-sangue-400">Para os caçadores</p>
+  <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Kits de caçador</h2><p class="mt-3 max-w-3xl text-stone-300">Disponíveis para todos os jogadores, a cada 20 minutos. A prévia do kit mostra só os mantimentos, mas as armas vêm junto.</p></div>
+  <div class="grid gap-5 lg:grid-cols-2 mt-10"><div class="cartao cartao-luz revelar rounded-2xl p-6 " style="--d:0ms"><div class="flex items-center gap-3"><span class="text-4xl">🗡️</span><div><h3 class="font-display text-xl font-bold text-white">Kit Caçador de Lobisomem</h3><p class="text-xs uppercase tracking-wider text-stone-400">Prata contra a fera · grátis · a cada 20 min</p></div></div><ul class="mt-4 space-y-2 text-sm text-stone-300"><li class='flex gap-2'><span class=text-sangue-400>✦</span>Espada de Prata (Afiação V, Pilhagem II): dano dobrado em lobisomens e ignora a defesa da fera</li><li class='flex gap-2'><span class=text-sangue-400>✦</span>Armadura de prata completa (Proteção III): fere o lobisomem que te ataca</li><li class='flex gap-2'><span class=text-sangue-400>✦</span>3 Poções de Acônito, que podem reverter a transformação</li><li class='flex gap-2'><span class=text-sangue-400>✦</span>16 bifes, 3 maçãs douradas e 16 tochas</li></ul><p class="mt-4 text-sm text-stone-400">Pegue em <code class="cmd">/kit</code>.</p></div><div class="cartao cartao-luz revelar rounded-2xl p-6 " style="--d:100ms"><div class="flex items-center gap-3"><span class="text-4xl">✝️</span><div><h3 class="font-display text-xl font-bold text-white">Kit Caçador de Vampiro</h3><p class="text-xs uppercase tracking-wider text-stone-400">Fé e madeira contra a noite · grátis · a cada 20 min</p></div></div><ul class="mt-4 space-y-2 text-sm text-stone-300"><li class='flex gap-2'><span class=text-sangue-400>✦</span>Estaca Sagrada (Afiação V, Aspecto Flamejante II)</li><li class='flex gap-2'><span class=text-sangue-400>✦</span>Lâmina do Exorcista (Julgamento V) contra mortos-vivos</li><li class='flex gap-2'><span class=text-sangue-400>✦</span>4 Frascos Sagrados: curam você e ferem mortos-vivos</li><li class='flex gap-2'><span class=text-sangue-400>✦</span>16 bifes, 3 maçãs douradas e 16 tochas</li></ul><p class="mt-4 text-sm text-stone-400">Pegue em <code class="cmd">/kit</code>.</p></div></div>
+</div></section><section class="scroll-mt-20"><div class="mx-auto max-w-7xl px-4 py-16">
+  <div class="revelar"><p class="text-sm font-semibold uppercase tracking-[.25em] text-sangue-400">Comparação</p>
+  <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Vampiro × Lobisomem</h2></div>
+  <div class="revelar mt-8 overflow-x-auto rounded-2xl border border-sangue-900/60"><table class="w-full min-w-[560px] text-left text-sm">
+<thead class="bg-sangue-950/80 text-xs uppercase tracking-wider text-stone-400"><tr><th class="px-4 py-3"></th><th class="px-4 py-3 text-red-400">🧛 Vampiro</th><th class="px-4 py-3 text-amber-300">🐺 Lobisomem</th></tr></thead>
+<tbody class="divide-y divide-sangue-900/40 bg-noite-950/50">
+<tr><td class="px-4 py-3 text-stone-400">Origem</td><td class="px-4 py-3">Drácula, Altar das Trevas ou outro vampiro</td><td class="px-4 py-3">Lobos selvagens ou outro lobisomem</td></tr>
+<tr><td class="px-4 py-3 text-stone-400">Ponto forte</td><td class="px-4 py-3">Visão noturna e fúria sanguinária</td><td class="px-4 py-3">Força da fera e rastreio</td></tr>
+<tr><td class="px-4 py-3 text-stone-400">Fraqueza</td><td class="px-4 py-3">Sol, estacas e itens sagrados</td><td class="px-4 py-3">Prata e acônito</td></tr>
+<tr><td class="px-4 py-3 text-stone-400">Grupo</td><td class="px-4 py-3">Os filhos da noite</td><td class="px-4 py-3">Alcateia (<code class="cmd">/ww clan</code>)</td></tr>
+<tr><td class="px-4 py-3 text-stone-400">Cura</td><td class="px-4 py-3">Água Benta (antes) ou Altar da Luz (depois)</td><td class="px-4 py-3">Elixir da Lua Serena</td></tr>
+</tbody></table></div>
+</div></section><section class="mx-auto max-w-7xl px-4 pb-16"><div class="cartao borda-viva revelar flex flex-col items-start justify-between gap-6 rounded-3xl p-8 md:flex-row md:items-center">
+  <div><h2 class="font-display text-2xl font-bold text-white md:text-3xl">Quer construir em vez de morder?</h2><p class="mt-2 text-stone-300">O Slimefun tem máquinas, ligas e energia para quem gosta de engenharia.</p></div>
+  <a href="slimefun.html" class="botao botao-sangue shrink-0 rounded-xl px-6 py-3 font-semibold text-white">Guia do Slimefun →</a></div></section>
+</main>
+
+<footer class="camada mt-10 border-t border-sangue-900/60 bg-noite-950/90">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3">
+    <div>
+      <div class="flex items-center gap-3"><img src="favicon.png" alt="" class="h-10 w-10"><span class="font-display text-xl texto-ouro">Pacto Carmesim</span></div>
+      <p class="mt-3 text-sm text-stone-400">Servidor brasileiro de Survival RPG. A noite tem dono. Escolha seu lado.</p>
+      <button data-copiar="enx-cirion-81.enx.host:10385" class="botao mt-4 inline-flex items-center gap-2 rounded-lg border border-ouro-500/40 px-3 py-2 font-mono text-xs text-ouro-300"><span>enx-cirion-81.enx.host:10385</span><span data-rotulo class="rounded bg-sangue-800 px-2 py-0.5 font-sans text-white">Copiar</span></button>
+    </div>
+    <div><p class="font-display text-sm uppercase tracking-widest text-stone-400">Páginas</p><ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-stone-300"><li><a class="hover:text-sangue-300" href="index.html">Início</a></li><li><a class="hover:text-sangue-300" href="comecar.html">Começar</a></li><li><a class="hover:text-sangue-300" href="mundo.html">O Mundo</a></li><li><a class="hover:text-sangue-300" href="racas.html">Raças</a></li><li><a class="hover:text-sangue-300" href="slimefun.html">Slimefun</a></li><li><a class="hover:text-sangue-300" href="sistemas.html">Sistemas</a></li><li><a class="hover:text-sangue-300" href="nobreza.html">Nobreza</a></li><li><a class="hover:text-sangue-300" href="votar.html">Votar</a></li><li><a class="hover:text-sangue-300" href="comandos.html">Comandos</a></li><li><a class="hover:text-sangue-300" href="regras.html">Regras</a></li></ul></div>
+    <div><p class="font-display text-sm uppercase tracking-widest text-stone-400">Comunidade</p>
+      <a href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener" class="botao botao-discord mt-3 inline-flex items-center gap-2 rounded-lg px-4 py-2 font-semibold text-white"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>discord.gg/6EdaqaVm8n</a>
+      <p class="mt-4 text-xs text-stone-500">Servidor não oficial. Não é afiliado à Mojang Studios ou à Microsoft.</p></div>
+  </div>
+</footer>
+<button id="topo" class="botao botao-sangue fixed bottom-5 right-5 z-40 grid h-11 w-11 place-items-center rounded-full text-white opacity-0 pointer-events-none transition-opacity" aria-label="Voltar ao topo">↑</button>
+<script src="site.js"></script>
+</body>
+</html>

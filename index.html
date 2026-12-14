@@ -1,458 +1,100 @@
 <!doctype html>
-<html lang="pt-BR" class="scroll-smooth">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pacto Carmesim | Servidor de Minecraft Survival RPG</title>
-<meta name="description" content="Pacto Carmesim: servidor brasileiro de Minecraft Survival RPG com vampiros, lobisomens, bosses, gemas, Slimefun e mcMMO. Guia completo, comandos e como entrar.">
-<meta property="og:title" content="Pacto Carmesim | Survival RPG">
-<meta property="og:description" content="A noite tem dono. Escolha seu lado. Vampiros, lobisomens, bosses, gemas, Slimefun e mcMMO.">
+<title>Pacto Carmesim</title>
+<meta name="description" content="Pacto Carmesim: servidor brasileiro de Minecraft Survival RPG com vampiros, lobisomens, bosses, gemas, Slimefun e mcMMO.">
+<meta property="og:title" content="Pacto Carmesim">
+<meta property="og:description" content="Pacto Carmesim: servidor brasileiro de Minecraft Survival RPG com vampiros, lobisomens, bosses, gemas, Slimefun e mcMMO.">
 <meta property="og:image" content="capa.png">
 <meta name="theme-color" content="#5c0016">
 <link rel="icon" type="image/png" href="favicon.png">
+<link rel="preload" href="cinzel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body class="fundo font-sans text-stone-200 antialiased">
+<div id="progresso"></div>
+<canvas id="brasas" aria-hidden="true"></canvas>
 
-<!-- NAV -->
-<header class="sticky top-0 z-50 border-b border-sangue-900/60 bg-noite-950/80 backdrop-blur">
-  <nav class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-    <a href="#inicio" class="flex items-center gap-2">
-      <img src="favicon.png" alt="" class="h-8 w-8">
+<header id="cabecalho" class="sticky top-0 z-50 border-b border-sangue-900/60 bg-noite-950/75 backdrop-blur-md transition-shadow">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3">
+    <a href="index.html" class="flex shrink-0 items-center gap-2">
+      <img src="favicon.png" alt="" class="h-9 w-9 drop-shadow-[0_0_10px_rgba(247,45,80,.6)]">
       <span class="font-display text-lg font-bold tracking-wide texto-ouro">Pacto Carmesim</span>
     </a>
-    <button id="menuBtn" class="rounded-md border border-sangue-800 px-3 py-1.5 text-sm md:hidden" aria-label="Abrir menu" aria-expanded="false">Menu</button>
-    <ul id="menu" class="hidden absolute left-0 right-0 top-full flex-col gap-1 border-b border-sangue-900/60 bg-noite-950/95 px-4 pb-4 text-sm md:static md:flex md:flex-row md:items-center md:gap-5 md:border-0 md:bg-transparent md:p-0">
-      <li><a class="block py-2 hover:text-sangue-300" href="#comecar">Começar</a></li>
-      <li><a class="block py-2 hover:text-sangue-300" href="#guardioes">NPCs</a></li>
-      <li><a class="block py-2 hover:text-sangue-300" href="#racas">Raças</a></li>
-      <li><a class="block py-2 hover:text-sangue-300" href="#slimefun">Slimefun</a></li>
-      <li><a class="block py-2 hover:text-sangue-300" href="#nobreza">Nobreza</a></li>
-      <li><a class="block py-2 hover:text-sangue-300" href="#votar">Votar</a></li>
-      <li><a class="block py-2 hover:text-sangue-300" href="#comandos">Comandos</a></li>
-      <li><a class="mt-1 inline-block rounded-md bg-[#5865F2] px-3 py-1.5 font-semibold text-white hover:bg-[#4752c4] md:mt-0" href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener">Discord</a></li>
-    </ul>
+    <ul class="hidden items-center gap-5 text-sm font-medium text-stone-300 xl:flex"><li><a href="index.html" class="nav-link ativo py-1 hover:text-sangue-200">Início</a></li><li><a href="comecar.html" class="nav-link  py-1 hover:text-sangue-200">Começar</a></li><li><a href="mundo.html" class="nav-link  py-1 hover:text-sangue-200">O Mundo</a></li><li><a href="racas.html" class="nav-link  py-1 hover:text-sangue-200">Raças</a></li><li><a href="slimefun.html" class="nav-link  py-1 hover:text-sangue-200">Slimefun</a></li><li><a href="sistemas.html" class="nav-link  py-1 hover:text-sangue-200">Sistemas</a></li><li><a href="nobreza.html" class="nav-link  py-1 hover:text-sangue-200">Nobreza</a></li><li><a href="votar.html" class="nav-link  py-1 hover:text-sangue-200">Votar</a></li><li><a href="comandos.html" class="nav-link  py-1 hover:text-sangue-200">Comandos</a></li><li><a href="regras.html" class="nav-link  py-1 hover:text-sangue-200">Regras</a></li></ul>
+    <div class="flex items-center gap-2">
+      <a href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener" class="botao botao-discord hidden items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold text-white sm:inline-flex"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Discord</a>
+      <button id="abrirMenu" class="rounded-lg border border-sangue-800 px-3 py-2 text-sm font-semibold xl:hidden" aria-label="Abrir menu">☰ Menu</button>
+    </div>
   </nav>
 </header>
+<div id="veu" class="fixed inset-0 z-[70] bg-black/70 backdrop-blur-sm xl:hidden"></div>
+<aside id="gaveta" class="fixed right-0 top-0 z-[80] flex h-full w-80 max-w-[85vw] flex-col border-l border-sangue-900 bg-noite-950 p-5 xl:hidden" aria-label="Menu">
+  <div class="mb-4 flex items-center justify-between"><span class="font-display text-lg texto-ouro">Navegação</span><button id="fecharMenu" class="rounded-lg border border-sangue-800 px-3 py-1" aria-label="Fechar menu">✕</button></div>
+  <ul class="flex-1 space-y-1 overflow-y-auto"><li><a href="index.html" class="flex items-center justify-between rounded-lg px-4 py-3 bg-sangue-900/60 text-ouro-300">Início<span class="text-sangue-500">›</span></a></li><li><a href="comecar.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Começar<span class="text-sangue-500">›</span></a></li><li><a href="mundo.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">O Mundo<span class="text-sangue-500">›</span></a></li><li><a href="racas.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Raças<span class="text-sangue-500">›</span></a></li><li><a href="slimefun.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Slimefun<span class="text-sangue-500">›</span></a></li><li><a href="sistemas.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Sistemas<span class="text-sangue-500">›</span></a></li><li><a href="nobreza.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Nobreza<span class="text-sangue-500">›</span></a></li><li><a href="votar.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Votar<span class="text-sangue-500">›</span></a></li><li><a href="comandos.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Comandos<span class="text-sangue-500">›</span></a></li><li><a href="regras.html" class="flex items-center justify-between rounded-lg px-4 py-3 hover:bg-sangue-950">Regras<span class="text-sangue-500">›</span></a></li></ul>
+  <a href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener" class="botao botao-discord mt-4 flex items-center justify-center gap-2 rounded-lg px-4 py-3 font-semibold text-white"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Entrar no Discord</a>
+</aside>
 
-<main>
-<!-- HERO -->
-<section id="inicio" class="grade relative overflow-hidden">
-  <div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 md:grid-cols-[1.2fr_.8fr] md:py-24">
+<main class="camada entrada">
+
+<section class="relative overflow-hidden">
+  <div class="grade absolute inset-0"></div>
+  <div class="absolute -left-40 top-20 h-96 w-96 rounded-full bg-sangue-700/30 blur-[120px]"></div>
+  <div class="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-ouro-500/10 blur-[120px]"></div>
+  <div class="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 md:py-24 lg:grid-cols-[1.15fr_.85fr]">
     <div>
-      <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-sangue-800 bg-sangue-950/60 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-sangue-300">
-        <span class="h-2 w-2 rounded-full bg-sangue-500 shadow-brasa"></span> Survival RPG brasileiro · Java 26.3
-      </p>
-      <h1 class="font-display text-5xl font-black leading-none md:text-7xl"><span class="texto-ouro">Pacto<br>Carmesim</span></h1>
-      <p class="mt-5 font-display text-xl text-sangue-300 md:text-2xl">A noite tem dono. Escolha seu lado.</p>
-      <p class="mt-4 max-w-xl text-stone-300">Vire vampiro ou lobisomem, cace bosses que rondam a noite, engaste gemas nos seus equipamentos, construa máquinas com Slimefun e suba suas habilidades no mcMMO. Tudo em português, com NPCs que guiam você desde o primeiro passo.</p>
-
-      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-stretch">
-        <button id="copiarIp" class="group flex items-center justify-between gap-4 rounded-xl border border-ouro-500/40 bg-noite-900/80 px-4 py-3 text-left shadow-brasa hover:border-ouro-400">
-          <span>
-            <span class="block text-[11px] font-semibold uppercase tracking-widest text-stone-400">IP do servidor</span>
-            <span id="ipTexto" class="block break-all font-mono text-sm sm:text-base font-semibold text-ouro-300">enx-cirion-81.enx.host:10385</span>
-          </span>
-          <span id="copiarRotulo" class="shrink-0 rounded-md bg-sangue-800 px-3 py-1.5 text-sm font-semibold text-white group-hover:bg-sangue-700">Copiar</span>
-        </button>
-        <a href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 rounded-xl bg-[#5865F2] px-5 py-3 font-semibold text-white hover:bg-[#4752c4]">
-          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9 -.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
-          Entrar no Discord
-        </a>
-      </div>
-
-      <dl class="mt-8 grid max-w-lg grid-cols-3 gap-3 text-center">
-        <div class="cartao rounded-lg p-2 sm:p-3"><dt class="text-[10px] sm:text-[11px] uppercase tracking-wider text-stone-400">Versão</dt><dd class="font-display text-sm font-bold leading-tight text-ouro-300 sm:text-lg">26.3</dd></div>
-        <div class="cartao rounded-lg p-2 sm:p-3"><dt class="text-[10px] sm:text-[11px] uppercase tracking-wider text-stone-400">Contas</dt><dd class="font-display text-sm font-bold leading-tight text-ouro-300 sm:text-lg">Original e não original</dd></div>
-        <div class="cartao rounded-lg p-2 sm:p-3"><dt class="text-[10px] sm:text-[11px] uppercase tracking-wider text-stone-400">Idioma</dt><dd class="font-display text-sm font-bold leading-tight text-ouro-300 sm:text-lg">Português</dd></div>
-      </dl>
-    </div>
-    <div class="relative mx-auto w-64 md:w-full md:max-w-sm">
-      <div class="absolute inset-6 rounded-full bg-sangue-700/40 blur-3xl"></div>
-      <img src="logo.webp" alt="Brasão do Pacto Carmesim" class="flutua relative w-full rounded-3xl" width="420" height="420">
-    </div>
-  </div>
-  <div class="mx-auto max-w-6xl px-4 pb-6">
-    <ul class="flex flex-wrap justify-center gap-2 text-xs font-semibold uppercase tracking-wider text-stone-300 md:justify-start">
-      <li class="rounded-full border border-sangue-800 px-3 py-1">🧛 Vampiros</li>
-      <li class="rounded-full border border-sangue-800 px-3 py-1">🐺 Lobisomens</li>
-      <li class="rounded-full border border-sangue-800 px-3 py-1">💀 Bosses</li>
-      <li class="rounded-full border border-sangue-800 px-3 py-1">💎 Gemas e soquetes</li>
-      <li class="rounded-full border border-sangue-800 px-3 py-1">⚙️ Slimefun</li>
-      <li class="rounded-full border border-sangue-800 px-3 py-1">⚔️ mcMMO</li>
-      <li class="rounded-full border border-sangue-800 px-3 py-1">🏰 Proteção de terreno</li>
-      <li class="rounded-full border border-sangue-800 px-3 py-1">💰 Economia e lojas</li>
-    </ul>
-  </div>
-</section>
-
-<div class="divisor mx-auto max-w-6xl"></div>
-
-<!-- COMEÇAR -->
-<section id="comecar" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
-  <p class="text-sm font-semibold uppercase tracking-widest text-sangue-400">Primeiros passos</p>
-  <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Como entrar e firmar seu primeiro pacto</h2>
-  <ol class="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-    <li class="cartao rounded-2xl p-6">
-      <span class="font-display text-4xl font-black texto-ouro">1</span>
-      <h3 class="mt-2 font-display text-lg font-bold text-white">Adicione o servidor</h3>
-      <p class="mt-2 text-sm text-stone-300">No Minecraft Java <strong>26.3</strong>, vá em <em>Multijogador → Adicionar servidor</em> e cole o IP <code class="cmd">enx-cirion-81.enx.host:10385</code>.</p>
-    </li>
-    <li class="cartao rounded-2xl p-6">
-      <span class="font-display text-4xl font-black texto-ouro">2</span>
-      <h3 class="mt-2 font-display text-lg font-bold text-white">Crie sua senha</h3>
-      <p class="mt-2 text-sm text-stone-300">Na primeira vez, digite <code class="cmd">/register senha senha</code>. Nas próximas, <code class="cmd">/login senha</code>. A equipe <strong class="text-sangue-300">nunca</strong> pede sua senha.</p>
-    </li>
-    <li class="cartao rounded-2xl p-6">
-      <span class="font-display text-4xl font-black texto-ouro">3</span>
-      <h3 class="mt-2 font-display text-lg font-bold text-white">Fale com Valerius</h3>
-      <p class="mt-2 text-sm text-stone-300">No spawn, clique em <span class="text-sangue-300">Valerius</span> para iniciar o tutorial <em>Seu Primeiro Pacto</em>. Perdeu o fio? Use <code class="cmd">/tutorial</code>.</p>
-    </li>
-    <li class="cartao rounded-2xl p-6">
-      <span class="font-display text-4xl font-black texto-ouro">4</span>
-      <h3 class="mt-2 font-display text-lg font-bold text-white">Cumpra os 3 objetivos</h3>
-      <p class="mt-2 text-sm text-stone-300">Vá ao survival com <code class="cmd">/rtp</code>, colete 4 toras, faça uma bancada e proteja seu primeiro chunk com <code class="cmd">/claim</code>. Você ganha mantimentos, tochas e ferro.</p>
-    </li>
-  </ol>
-
-  <div class="mt-8 grid gap-5 md:grid-cols-3">
-    <div class="cartao rounded-2xl p-6">
-      <h3 class="font-display text-lg font-bold text-ouro-300">🏰 Seu território</h3>
-      <p class="mt-2 text-sm text-stone-300">Você começa com <strong>4 chunks</strong> para proteger. Cada <code class="cmd">/rankup</code> libera mais, e a Nobreza ganha +15. Deixe <strong>2 chunks livres</strong> entre terras de donos diferentes.</p>
-    </div>
-    <div class="cartao rounded-2xl p-6">
-      <h3 class="font-display text-lg font-bold text-ouro-300">📜 Contratos do Corvin</h3>
-      <p class="mt-2 text-sm text-stone-300">Terminou o tutorial? Procure <span class="text-cyan-300">Corvin</span> no spawn e aceite contratos de Exploração, Slimefun e Caça. Veja o andamento com <code class="cmd">/missoes</code>.</p>
-    </div>
-    <div class="cartao rounded-2xl p-6">
-      <h3 class="font-display text-lg font-bold text-ouro-300">🤝 Chegou por um amigo?</h3>
-      <p class="mt-2 text-sm text-stone-300">Nos seus primeiros <strong>2 dias</strong>, digite <code class="cmd">/refer NickDoAmigo</code> com o nick exato de quem te convidou. Vocês dois ganham recompensas.</p>
-    </div>
-  </div>
-</section>
-
-<!-- GUARDIÕES -->
-<section id="guardioes" class="scroll-mt-20 border-y border-sangue-900/50 bg-noite-950/60">
-  <div class="mx-auto max-w-6xl px-4 py-16">
-    <p class="text-sm font-semibold uppercase tracking-widest text-sangue-400">O spawn</p>
-    <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Os guardiões que vão te ensinar</h2>
-    <p class="mt-3 max-w-2xl text-stone-300">Clique em qualquer NPC do spawn para conversar. Cada um domina uma parte do Pacto.</p>
-    <div class="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      <article class="cartao rounded-2xl p-6"><p class="text-3xl">🩸</p><h3 class="mt-2 font-display text-xl font-bold text-sangue-300">Valerius</h3><p class="text-xs uppercase tracking-wider text-stone-400">Guia do primeiro pacto</p><p class="mt-3 text-sm text-stone-300">Conduz o tutorial inicial e entrega seu kit de boas-vindas.</p></article>
-      <article class="cartao rounded-2xl p-6"><p class="text-3xl">📜</p><h3 class="mt-2 font-display text-xl font-bold text-cyan-300">Corvin</h3><p class="text-xs uppercase tracking-wider text-stone-400">Guardião dos contratos</p><p class="mt-3 text-sm text-stone-300">Oferece as três trilhas de missões com dinheiro e itens a cada etapa.</p></article>
-      <article class="cartao rounded-2xl p-6"><p class="text-3xl">🛡️</p><h3 class="mt-2 font-display text-xl font-bold text-ouro-300">Aldric</h3><p class="text-xs uppercase tracking-wider text-stone-400">Guardião das terras</p><p class="mt-3 text-sm text-stone-300">Explica proteção de chunks, expansão por rank e regras de vizinhança.</p></article>
-      <article class="cartao rounded-2xl p-6"><p class="text-3xl">🔮</p><h3 class="mt-2 font-display text-xl font-bold text-fuchsia-300">Morgana</h3><p class="text-xs uppercase tracking-wider text-stone-400">Arcanista</p><p class="mt-3 text-sm text-stone-300">Ensina gemas, soquetes, tomos arcanos e pó arcano.</p></article>
-      <article class="cartao rounded-2xl p-6"><p class="text-3xl">💰</p><h3 class="mt-2 font-display text-xl font-bold text-yellow-300">Baltazar</h3><p class="text-xs uppercase tracking-wider text-stone-400">Mercador</p><p class="mt-3 text-sm text-stone-300">Mostra a loja (<code class="cmd">/shop</code> ou <code class="cmd">/mercado</code>), lojas de jogadores e caixas.</p></article>
-      <article class="cartao rounded-2xl p-6"><p class="text-3xl">🧛</p><h3 class="mt-2 font-display text-xl font-bold text-red-400">Lucien</h3><p class="text-xs uppercase tracking-wider text-stone-400">Vampiro</p><p class="mt-3 text-sm text-stone-300">Conta como virar vampiro e vende Água Benta (Shift + clique direito).</p></article>
-      <article class="cartao rounded-2xl p-6"><p class="text-3xl">🐺</p><h3 class="mt-2 font-display text-xl font-bold text-amber-300">Fenrir</h3><p class="text-xs uppercase tracking-wider text-stone-400">Lobisomem</p><p class="mt-3 text-sm text-stone-300">Explica a licantropia e vende o Elixir da Lua Serena (Shift + clique direito).</p></article>
-      <article class="cartao rounded-2xl p-6"><p class="text-3xl">🛎️</p><h3 class="mt-2 font-display text-xl font-bold text-sky-300">Helena</h3><p class="text-xs uppercase tracking-wider text-stone-400">Recepcionista</p><p class="mt-3 text-sm text-stone-300">Ajuda a abrir tickets, acompanhar pedidos e fazer denúncias.</p></article>
-      <article class="cartao rounded-2xl p-6"><p class="text-3xl">⚔️</p><h3 class="mt-2 font-display text-xl font-bold text-emerald-300">Kael</h3><p class="text-xs uppercase tracking-wider text-stone-400">Mestre das habilidades</p><p class="mt-3 text-sm text-stone-300">Mostra como subir as habilidades do mcMMO e o ranking.</p></article>
-    </div>
-  </div>
-</section>
-
-<!-- CONTRATOS -->
-<section id="contratos" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
-  <p class="text-sm font-semibold uppercase tracking-widest text-sangue-400">Missões</p>
-  <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Contratos do Corvin</h2>
-  <p class="mt-3 max-w-2xl text-stone-300">Três trilhas que você pode fazer ao mesmo tempo. Cada etapa paga na hora.</p>
-  <div class="mt-10 grid gap-5 lg:grid-cols-3">
-    <div class="cartao rounded-2xl p-6">
-      <h3 class="font-display text-xl font-bold text-cyan-300">🧭 Exploração</h3>
-      <ol class="mt-4 space-y-3 text-sm">
-        <li><strong class="text-white">1.</strong> Desça abaixo da camada Y 0 no survival. <span class="block text-ouro-300">C$ 750 · 64 tochas · 16 ferros</span></li>
-        <li><strong class="text-white">2.</strong> Pise em terras geladas, num deserto e num pântano. <span class="block text-ouro-300">C$ 1.500 · 16 ouros · 32 pães · 4 esmeraldas</span></li>
-        <li><strong class="text-white">3.</strong> Atravesse para o Nether. <span class="block text-ouro-300">C$ 4.000 · 8 diamantes · 16 esmeraldas · 4 maçãs douradas</span></li>
-      </ol>
-    </div>
-    <div class="cartao rounded-2xl p-6">
-      <h3 class="font-display text-xl font-bold text-lime-300">⚙️ Slimefun</h3>
-      <ol class="mt-4 space-y-3 text-sm">
-        <li><strong class="text-white">1.</strong> Desbloqueie 3 pesquisas no guia. <span class="block text-ouro-300">C$ 750 · 32 ferros · 32 redstones</span></li>
-        <li><strong class="text-white">2.</strong> Chegue a 10 pesquisas. <span class="block text-ouro-300">C$ 1.500 · 32 ouros · 32 lápis · 32 redstones</span></li>
-        <li><strong class="text-white">3.</strong> Chegue a 25 pesquisas. <span class="block text-ouro-300">C$ 4.000 · 8 diamantes · 64 ferros · 32 ouros</span></li>
-      </ol>
-    </div>
-    <div class="cartao rounded-2xl p-6">
-      <h3 class="font-display text-xl font-bold text-red-400">💀 Caça</h3>
-      <ol class="mt-4 space-y-3 text-sm">
-        <li><strong class="text-white">1.</strong> À noite, longe do spawn, derrote 5 criaturas da noite. <span class="block text-ouro-300">C$ 750 · 32 cenouras douradas · 16 ferros</span></li>
-        <li><strong class="text-white">2.</strong> Derrote 3 ameaças maiores: Sentinela Fúnebre, Espantalho Maldito ou Bruxa do Pântano. <span class="block text-ouro-300">C$ 1.500 · 8 maçãs douradas · 2 diamantes</span></li>
-        <li><strong class="text-white">3.</strong> Derrote Drácula ou o Alfa da Lua Sangrenta (a mais de 250 blocos do spawn). <span class="block text-ouro-300">C$ 5.000 · 2 maçãs encantadas · 1 totem · 5 diamantes</span></li>
-      </ol>
-    </div>
-  </div>
-  <div class="cartao mt-5 rounded-2xl p-6">
-    <h3 class="font-display text-lg font-bold text-white">Criaturas da noite</h3>
-    <p class="mt-2 text-sm text-stone-300">Acólito do Sangue · Arqueiro do Crepúsculo · Viúva da Cripta · Lobo da Geada · Espantalho Maldito · Sombra Alada · Sentinela Fúnebre · Bruxa do Pântano. Os chefes <span class="text-sangue-300">Drácula</span> e o <span class="text-ouro-300">Alfa da Lua Sangrenta</span> aparecem à noite, longe do spawn. Leve tochas.</p>
-  </div>
-</section>
-
-<!-- RAÇAS -->
-<section id="racas" class="scroll-mt-20 border-y border-sangue-900/50 bg-noite-950/60">
-  <div class="mx-auto max-w-6xl px-4 py-16">
-    <p class="text-sm font-semibold uppercase tracking-widest text-sangue-400">Escolha seu lado</p>
-    <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Vampiros, lobisomens e caçadores</h2>
-    <div class="mt-10 grid gap-5 lg:grid-cols-2">
-      <div class="cartao rounded-2xl p-6">
-        <h3 class="font-display text-2xl font-bold text-red-400">🧛 Vampiro</h3>
-        <dl class="mt-4 space-y-3 text-sm">
-          <div><dt class="font-semibold text-white">Como virar</dt><dd class="text-stone-300">Golpes do Drácula transmitem a infecção. Também dá para começar num <em>Altar das Trevas</em> ou ser atacado por um vampiro que usou <code class="cmd">/v intend</code> onde o PvP é permitido. A infecção avança enquanto você está online.</dd></div>
-          <div><dt class="font-semibold text-white">Comandos</dt><dd class="text-stone-300"><code class="cmd">/v show</code> mostra sua condição · <code class="cmd">/v help</code> lista tudo · <code class="cmd">/v bloodlust</code> e <code class="cmd">/v nightvision</code> controlam seus dons.</dd></div>
-          <div><dt class="font-semibold text-white">Cura</dt><dd class="text-stone-300">Antes da transformação: <strong>Água Benta</strong> com o Lucien (C$ 1.000), jogada aos seus pés. Depois de transformado, só um <em>Altar da Luz</em> cura.</dd></div>
-          <div><dt class="font-semibold text-white">Cuidado</dt><dd class="text-stone-300">O sol queima. Estacas de madeira e itens sagrados causam dano dobrado.</dd></div>
-        </dl>
-      </div>
-      <div class="cartao rounded-2xl p-6">
-        <h3 class="font-display text-2xl font-bold text-amber-300">🐺 Lobisomem</h3>
-        <dl class="mt-4 space-y-3 text-sm">
-          <div><dt class="font-semibold text-white">Como virar</dt><dd class="text-stone-300">Mordidas de lobos selvagens ou de lobisomens podem passar a licantropia. Um lobisomem de maturidade 2 pode usar <code class="cmd">/ww intent</code> para morder onde o PvP é permitido.</dd></div>
-          <div><dt class="font-semibold text-white">A lua</dt><dd class="text-stone-300">A lua cheia desperta a fera e cada transformação aumenta a maturidade. Na 5, libera <code class="cmd">/ww track</code>; na 7, <code class="cmd">/ww transform</code> (a cada 10 min).</dd></div>
-          <div><dt class="font-semibold text-white">Comandos</dt><dd class="text-stone-300"><code class="cmd">/ww check SeuNick</code> · <code class="cmd">/ww clan</code> · <code class="cmd">/ww help</code> · <code class="cmd">/howl</code> · <code class="cmd">/growl</code></dd></div>
-          <div><dt class="font-semibold text-white">Cura</dt><dd class="text-stone-300"><strong>Elixir da Lua Serena</strong> com o Fenrir (C$ 1.000). Beba e a fera se cala.</dd></div>
-        </dl>
+      <p class="revelar inline-flex items-center gap-2 rounded-full border border-sangue-800 bg-sangue-950/60 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-sangue-300"><span class="pulsa h-2 w-2 rounded-full bg-sangue-500"></span> Survival RPG brasileiro · Java 26.3</p>
+      <h1 class="revelar mt-5 font-display text-6xl font-black leading-[.95] md:text-8xl" style="--d:100ms"><span class="texto-brilho">Pacto<br>Carmesim</span></h1>
+      <p class="revelar mt-6 font-display text-2xl text-sangue-300" style="--d:200ms">A noite tem dono. Escolha seu lado.</p>
+      <p class="revelar mt-4 max-w-xl text-lg text-stone-300" style="--d:300ms">Vire vampiro ou lobisomem, enfrente bosses que rondam a escuridão, engaste gemas nos seus equipamentos e construa máquinas com Slimefun. Tudo em português, com NPCs que guiam você desde o primeiro passo.</p>
+      <div class="revelar mt-8 flex flex-col gap-3 sm:flex-row" style="--d:400ms">
+        <button data-copiar="enx-cirion-81.enx.host:10385" class="botao group flex items-center justify-between gap-4 rounded-xl border border-ouro-500/50 bg-noite-900/80 px-4 py-3 text-left shadow-[0_0_40px_-10px_rgba(240,199,90,.4)]">
+          <span><span class="block text-[11px] font-semibold uppercase tracking-widest text-stone-400">IP do servidor</span><span class="block break-all font-mono text-sm font-semibold text-ouro-300 sm:text-base">enx-cirion-81.enx.host:10385</span></span>
+          <span data-rotulo class="shrink-0 rounded-md bg-sangue-800 px-3 py-1.5 text-sm font-semibold text-white">Copiar</span></button>
+        <a href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener" class="botao botao-discord flex items-center justify-center gap-2 rounded-xl px-6 py-3 font-semibold text-white"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>Entrar no Discord</a>
       </div>
     </div>
-    <div class="mt-5 grid gap-5 md:grid-cols-2">
-      <div class="cartao rounded-2xl p-6">
-        <h3 class="font-display text-lg font-bold text-white">Kit Caçador de Lobisomem <span class="text-xs font-sans font-normal text-stone-400">· grátis · a cada 20 min</span></h3>
-        <p class="mt-2 text-sm text-stone-300">Espada de Prata (dano dobrado em lobisomens), armadura de prata completa, 3 Poções de Acônito e mantimentos. Pegue em <code class="cmd">/kit</code>.</p>
-      </div>
-      <div class="cartao rounded-2xl p-6">
-        <h3 class="font-display text-lg font-bold text-white">Kit Caçador de Vampiro <span class="text-xs font-sans font-normal text-stone-400">· grátis · a cada 20 min</span></h3>
-        <p class="mt-2 text-sm text-stone-300">Estaca Sagrada, Lâmina do Exorcista, 4 Frascos Sagrados que ferem mortos-vivos e mantimentos. Pegue em <code class="cmd">/kit</code>.</p>
-      </div>
+    <div class="revelar relative mx-auto w-72 md:w-96" style="--d:250ms">
+      <div class="absolute inset-0 rounded-full bg-sangue-600/40 blur-3xl pulsa"></div>
+      <div class="absolute inset-[-30px] rounded-full border border-sangue-700/30"></div>
+      <div class="absolute inset-[-60px] rounded-full border border-sangue-800/20"></div>
+      <img src="logo.webp" alt="Brasão do Pacto Carmesim" width="420" height="420" class="flutua relative w-full rounded-[2rem] drop-shadow-[0_20px_60px_rgba(247,45,80,.5)]">
     </div>
   </div>
+  <div class="relative overflow-hidden border-y border-sangue-900/50 bg-noite-950/70 py-4"><div class="faixa"><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Vampiros</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Lobisomens</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Drácula</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Lua Sangrenta</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Gemas</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Slimefun</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>mcMMO</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Caixas</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Contratos</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Cerco</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Lápides</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Ranks</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Economia dinâmica</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Vampiros</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Lobisomens</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Drácula</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Lua Sangrenta</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Gemas</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Slimefun</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>mcMMO</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Caixas</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Contratos</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Cerco</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Lápides</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Ranks</span><span class="flex items-center gap-3 font-display text-lg text-stone-400"><span class="text-sangue-500">✦</span>Economia dinâmica</span></div></div>
 </section>
+<section class="mx-auto max-w-7xl px-4 py-16"><div class="grid grid-cols-2 gap-4 md:grid-cols-4"><div class="cartao revelar rounded-2xl p-6 text-center" style="--d:0ms"><p class="font-display text-5xl font-black texto-ouro" data-contar="9">0</p><p class="mt-1 text-sm uppercase tracking-wider text-stone-400">guardiões no spawn</p></div><div class="cartao revelar rounded-2xl p-6 text-center" style="--d:90ms"><p class="font-display text-5xl font-black texto-ouro" data-contar="50">0</p><p class="mt-1 text-sm uppercase tracking-wider text-stone-400">gemas diferentes</p></div><div class="cartao revelar rounded-2xl p-6 text-center" style="--d:180ms"><p class="font-display text-5xl font-black texto-ouro" data-contar="7">0</p><p class="mt-1 text-sm uppercase tracking-wider text-stone-400">bosses e chefes</p></div><div class="cartao revelar rounded-2xl p-6 text-center" style="--d:270ms"><p class="font-display text-5xl font-black texto-ouro" data-contar="6">0</p><p class="mt-1 text-sm uppercase tracking-wider text-stone-400">ranks para subir</p></div></div></section>
+<section class="scroll-mt-20"><div class="mx-auto max-w-7xl px-4 py-16">
+  <div class="revelar"><p class="text-sm font-semibold uppercase tracking-[.25em] text-sangue-400">O que te espera</p>
+  <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Um survival que não dorme</h2><p class="mt-3 max-w-3xl text-stone-300">Cada sistema foi pensado para funcionar junto: a noite é perigosa, as raças mudam seu jeito de jogar e cada boss derrubado rende equipamento melhor.</p></div>
+  <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3 mt-10"><div class="cartao cartao-luz revelar rounded-2xl p-6 " style="--d:0ms" data-inclinar><a href="racas.html" class="block"><p class="text-4xl">🧛</p><h3 class="mt-3 font-display text-xl font-bold text-ouro-300">Vampiros e lobisomens</h3><p class="mt-2 text-sm text-stone-300">Seja infectado, abrace a noite e use poderes únicos. Ou cace as feras com prata e estacas.</p><p class="mt-4 text-sm font-semibold text-sangue-300">Saiba mais →</p></a></div><div class="cartao cartao-luz revelar rounded-2xl p-6 " style="--d:80ms" data-inclinar><a href="mundo.html" class="block"><p class="text-4xl">💀</p><h3 class="mt-3 font-display text-xl font-bold text-ouro-300">Bosses e eventos</h3><p class="mt-2 text-sm text-stone-300">Drácula, o Alfa da Lua Sangrenta e cinco chefes de evento com até 1.100 de vida.</p><p class="mt-4 text-sm font-semibold text-sangue-300">Saiba mais →</p></a></div><div class="cartao cartao-luz revelar rounded-2xl p-6 " style="--d:160ms" data-inclinar><a href="sistemas.html" class="block"><p class="text-4xl">💎</p><h3 class="mt-3 font-display text-xl font-bold text-ouro-300">50 gemas e soquetes</h3><p class="mt-2 text-sm text-stone-300">Equipamentos aleatórios com raridade e gemas que despertam poderes.</p><p class="mt-4 text-sm font-semibold text-sangue-300">Saiba mais →</p></a></div><div class="cartao cartao-luz revelar rounded-2xl p-6 " style="--d:240ms" data-inclinar><a href="slimefun.html" class="block"><p class="text-4xl">⚙️</p><h3 class="mt-3 font-display text-xl font-bold text-ouro-300">Slimefun</h3><p class="mt-2 text-sm text-stone-300">Máquinas, ligas, energia e automação, com guia passo a passo.</p><p class="mt-4 text-sm font-semibold text-sangue-300">Saiba mais →</p></a></div><div class="cartao cartao-luz revelar rounded-2xl p-6 " style="--d:320ms" data-inclinar><a href="sistemas.html" class="block"><p class="text-4xl">⚔️</p><h3 class="mt-3 font-display text-xl font-bold text-ouro-300">mcMMO e ranks</h3><p class="mt-2 text-sm text-stone-300">Suba habilidades jogando e avance por seis ranks, de Andarilho a Lendário.</p><p class="mt-4 text-sm font-semibold text-sangue-300">Saiba mais →</p></a></div><div class="cartao cartao-luz revelar rounded-2xl p-6 " style="--d:400ms" data-inclinar><a href="mundo.html" class="block"><p class="text-4xl">🏰</p><h3 class="mt-3 font-display text-xl font-bold text-ouro-300">Cerco noturno</h3><p class="mt-2 text-sm text-stone-300">Os mortos-vivos quebram blocos, abrem portas e escalam até você. Construa bem.</p><p class="mt-4 text-sm font-semibold text-sangue-300">Saiba mais →</p></a></div></div>
+</div></section>
+<section class="mx-auto max-w-7xl px-4 py-16"><div class="grid items-center gap-10 lg:grid-cols-2">
+  <div class="revelar"><p class="text-sm font-semibold uppercase tracking-[.25em] text-sangue-400">Comece agora</p><h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Do primeiro login ao primeiro pacto</h2>
+  <p class="mt-3 text-stone-300">Em poucos minutos você está protegido, equipado e com três trilhas de contratos à frente.</p>
+  <a href="comecar.html" class="botao botao-sangue mt-6 inline-flex rounded-xl px-6 py-3 font-semibold text-white">Guia do iniciante →</a></div>
+  <ol class="space-y-6"><li class="revelar flex gap-4" style="--d:0ms"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ouro-500/50 bg-sangue-950 font-display text-xl font-black texto-ouro">1</span><div><p class="font-semibold text-white">Adicione o servidor</p><p class="text-sm text-stone-400">Java 26.3 · IP <code class="cmd">enx-cirion-81.enx.host:10385</code></p></div></li><li class="revelar flex gap-4" style="--d:100ms"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ouro-500/50 bg-sangue-950 font-display text-xl font-black texto-ouro">2</span><div><p class="font-semibold text-white">Crie sua senha</p><p class="text-sm text-stone-400"><code class="cmd">/register senha senha</code></p></div></li><li class="revelar flex gap-4" style="--d:200ms"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ouro-500/50 bg-sangue-950 font-display text-xl font-black texto-ouro">3</span><div><p class="font-semibold text-white">Fale com Valerius</p><p class="text-sm text-stone-400">O tutorial começa no spawn</p></div></li><li class="revelar flex gap-4" style="--d:300ms"><span class="grid h-12 w-12 shrink-0 place-items-center rounded-full border border-ouro-500/50 bg-sangue-950 font-display text-xl font-black texto-ouro">4</span><div><p class="font-semibold text-white">Escolha seu caminho</p><p class="text-sm text-stone-400">Contratos, raças, Slimefun…</p></div></li></ol>
+</div></section>
+<section class="mx-auto max-w-7xl px-4 pb-16"><div class="revelar overflow-hidden rounded-3xl border border-sangue-900/60"><img src="capa.png" alt="Pacto Carmesim: vampiros, lobisomens, bosses, gemas, Slimefun e mcMMO" class="w-full" loading="lazy"></div></section>
 
-<!-- SLIMEFUN -->
-<section id="slimefun" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
-  <p class="text-sm font-semibold uppercase tracking-widest text-sangue-400">Guia</p>
-  <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Slimefun para iniciantes</h2>
-  <p class="mt-3 max-w-3xl text-stone-300">O Slimefun adiciona centenas de itens, máquinas, ligas metálicas e armas. Quase tudo começa com estruturas montadas no mundo (as <em>multiblocos</em>). Este é o caminho mais rápido para sair do zero.</p>
-
-  <div class="mt-10 grid gap-5 md:grid-cols-3">
-    <div class="cartao rounded-2xl p-6">
-      <p class="font-display text-3xl font-black texto-ouro">1</p>
-      <h3 class="mt-1 font-display text-lg font-bold text-white">Pegue o guia</h3>
-      <p class="mt-2 text-sm text-stone-300">Digite <code class="cmd">/sf guide</code> e clique com o botão direito no livro. Ele mostra todas as categorias, receitas e como montar cada máquina.</p>
-    </div>
-    <div class="cartao rounded-2xl p-6">
-      <p class="font-display text-3xl font-black texto-ouro">2</p>
-      <h3 class="mt-1 font-display text-lg font-bold text-white">Pesquise com XP</h3>
-      <p class="mt-2 text-sm text-stone-300">Itens com <em>BLOQUEADO</em> precisam ser pesquisados. Clique neles no guia e pague com níveis de experiência. Guarde XP: as primeiras pesquisas são baratas.</p>
-    </div>
-    <div class="cartao rounded-2xl p-6">
-      <p class="font-display text-3xl font-black texto-ouro">3</p>
-      <h3 class="mt-1 font-display text-lg font-bold text-white">Leia a receita certa</h3>
-      <p class="mt-2 text-sm text-stone-300">No guia, o item à esquerda da receita mostra <strong>onde</strong> ela é feita. Nas multiblocos, a linha de baixo da receita é o chão: monte de baixo para cima.</p>
-    </div>
-  </div>
-
-  <h3 class="mt-12 font-display text-2xl font-bold text-ouro-300">As primeiras máquinas</h3>
-  <p class="mt-2 text-sm text-stone-400">Para usar qualquer uma: coloque os itens no ejetor (dispenser) e clique com o botão direito no bloco de cima. Uma <em>Output Chest</em> ao lado do ejetor recolhe o resultado.</p>
-  <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-    <div class="cartao rounded-xl p-5"><h4 class="font-semibold text-white">Bancada Aprimorada</h4><p class="text-xs text-stone-400">Enhanced Crafting Table</p><p class="mt-2 text-sm text-stone-300">Bancada de trabalho em cima de um ejetor. É a primeira de todas: quase tudo nasce aqui.</p></div>
-    <div class="cartao rounded-xl p-5"><h4 class="font-semibold text-white">Pedra de Moer</h4><p class="text-xs text-stone-400">Grind Stone</p><p class="mt-2 text-sm text-stone-300">Cerca de carvalho em cima de um ejetor. Transforma ossos, pedras e outros itens em pós.</p></div>
-    <div class="cartao rounded-xl p-5"><h4 class="font-semibold text-white">Triturador de Minérios</h4><p class="text-xs text-stone-400">Ore Crusher</p><p class="mt-2 text-sm text-stone-300">Cerca do Nether em cima de um ejetor, com barras de ferro dos dois lados. Dobra os minérios em pó.</p></div>
-    <div class="cartao rounded-xl p-5"><h4 class="font-semibold text-white">Compressor</h4><p class="text-xs text-stone-400">Compressor</p><p class="mt-2 text-sm text-stone-300">Cerca do Nether em cima de um ejetor, com pistões dos dois lados. Compacta carvão, metais e mais.</p></div>
-    <div class="cartao rounded-xl p-5"><h4 class="font-semibold text-white">Lavadora de Minérios</h4><p class="text-xs text-stone-400">Ore Washer</p><p class="mt-2 text-sm text-stone-300">Ejetor, cerca e caldeirão. Lava o <em>Minério Peneirado</em> e devolve pós de cobre, estanho, zinco, prata e outros.</p></div>
-    <div class="cartao rounded-xl p-5"><h4 class="font-semibold text-white">Fundição</h4><p class="text-xs text-stone-400">Smeltery</p><p class="mt-2 text-sm text-stone-300">Transforma pós em barras e faz ligas. Precisa de <strong>fogo embaixo</strong>: use netherrack dois blocos abaixo para o fogo não apagar.</p></div>
-  </div>
-
-  <div class="mt-8 grid gap-5 lg:grid-cols-2">
-    <div class="cartao rounded-2xl p-6">
-      <h3 class="font-display text-xl font-bold text-white">🔁 O ciclo dos metais</h3>
-      <ol class="mt-4 space-y-2 text-sm text-stone-300">
-        <li><strong class="text-ouro-300">Bateia de Ouro</strong> (Gold Pan), feita na Bancada Aprimorada.</li>
-        <li>Clique direito em <strong>cascalho</strong> com ela para ganhar <strong>Minério Peneirado</strong>.</li>
-        <li>Lave o minério na <strong>Lavadora</strong> e receba pós metálicos.</li>
-        <li>Derreta os pós na <strong>Fundição</strong> para virar barras e ligas (bronze, aço, duralumínio…).</li>
-      </ol>
-      <p class="mt-3 text-sm text-stone-400">Dica: o Triturador e a Pedra de Moer aceleram muito esse ciclo.</p>
-    </div>
-    <div class="cartao rounded-2xl p-6">
-      <h3 class="font-display text-xl font-bold text-white">⚡ Depois do básico</h3>
-      <ul class="mt-4 space-y-2 text-sm text-stone-300">
-        <li><strong class="text-ouro-300">Mesa Mágica</strong> (Magic Workbench) libera itens mágicos e mochilas.</li>
-        <li><strong class="text-ouro-300">Energia:</strong> geradores (solar, a carvão) alimentam máquinas elétricas que trabalham sozinhas.</li>
-        <li><strong class="text-ouro-300">Altar Antigo</strong> para os itens de alto nível.</li>
-        <li><strong class="text-ouro-300">Cargo</strong> leva itens entre máquinas e baús automaticamente.</li>
-      </ul>
-      <p class="mt-3 text-sm text-stone-400">Cada pesquisa conta para o contrato de Slimefun do Corvin (3, 10 e 25 pesquisas).</p>
-    </div>
-  </div>
-  <p class="mt-6 text-sm text-stone-400">As montagens exatas de cada máquina aparecem no próprio <code class="cmd">/sf guide</code>. Para se aprofundar, veja a <a class="text-sangue-300 underline hover:text-sangue-200" href="https://github.com/Slimefun/Slimefun4/wiki" target="_blank" rel="noopener">wiki oficial do Slimefun</a> (em inglês).</p>
-</section>
-
-<!-- GEMAS, HABILIDADES, ECONOMIA -->
-<section id="sistemas" class="scroll-mt-20 border-y border-sangue-900/50 bg-noite-950/60">
-  <div class="mx-auto max-w-6xl px-4 py-16">
-    <p class="text-sm font-semibold uppercase tracking-widest text-sangue-400">Sistemas</p>
-    <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Gemas, habilidades e economia</h2>
-    <div class="mt-10 grid gap-5 lg:grid-cols-3">
-      <div class="cartao rounded-2xl p-6">
-        <h3 class="font-display text-xl font-bold text-fuchsia-300">💎 Gemas e soquetes</h3>
-        <ul class="mt-4 space-y-2 text-sm text-stone-300">
-          <li>Gemas despertam poderes nos equipamentos. A descrição de cada uma diz em quais itens ela encaixa.</li>
-          <li>Na bigorna, una o equipamento a um <strong>Núcleo de Engaste</strong> para abrir um soquete.</li>
-          <li>Depois, una o item a uma <strong>gema compatível</strong>. Guarde experiência.</li>
-          <li>Tomos arcanos extraem encantamentos; o pó arcano é a base deles.</li>
-        </ul>
-      </div>
-      <div class="cartao rounded-2xl p-6">
-        <h3 class="font-display text-xl font-bold text-emerald-300">⚔️ Habilidades (mcMMO)</h3>
-        <ul class="mt-4 space-y-2 text-sm text-stone-300">
-          <li>Minerar, cortar madeira, pescar e lutar sobem o nível de cada habilidade.</li>
-          <li><code class="cmd">/mcstats</code> mostra seus níveis.</li>
-          <li><code class="cmd">/mining</code>, <code class="cmd">/woodcutting</code> e outros mostram ranks e melhorias.</li>
-          <li><code class="cmd">/mctop</code> é o ranking geral e <code class="cmd">/mcrank</code> a sua posição.</li>
-        </ul>
-      </div>
-      <div class="cartao rounded-2xl p-6">
-        <h3 class="font-display text-xl font-bold text-yellow-300">💰 Economia</h3>
-        <ul class="mt-4 space-y-2 text-sm text-stone-300">
-          <li><code class="cmd">/shop</code> ou <code class="cmd">/mercado</code>: os preços sobem e descem com o que os jogadores compram e vendem.</li>
-          <li>Monte suas lojas em lajes: até <strong>20</strong> para membros e <strong>50</strong> para a Nobreza e a equipe.</li>
-          <li>Caixas guardam 15 prêmios e abrem com a chave da mesma raridade. Clique esquerdo mostra os prêmios; clique direito abre.</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- NOBREZA -->
-<section id="nobreza" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
-  <p class="text-sm font-semibold uppercase tracking-widest text-sangue-400">Apoie o servidor</p>
-  <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Nobreza do Pacto Carmesim</h2>
-  <p class="mt-3 max-w-2xl text-stone-300">Dois títulos de nobreza mantêm o servidor de pé. O Conde tem tudo o que o Barão tem, e mais.</p>
-  <div class="mt-10 grid gap-6 lg:grid-cols-2">
-    <div class="cartao rounded-2xl p-7">
-      <p class="text-xs font-semibold uppercase tracking-widest text-ouro-400">Título</p>
-      <h3 class="font-display text-3xl font-black text-ouro-300">Barão</h3>
-      <ul class="mt-5 space-y-2 text-sm text-stone-300">
-        <li>✦ Tag <strong class="text-ouro-300">[Barão]</strong> no chat e no TAB</li>
-        <li>✦ +15 chunks de proteção e até 50 lojas</li>
-        <li>✦ <strong>Kit diário:</strong> comida, ferro, ouro, 6 diamantes, esmeraldas, maçãs douradas, XP, pérolas e 1 equipamento Raro aleatório</li>
-        <li>✦ <strong>Kit semanal:</strong> armadura de diamante Proteção IV, espada, picareta Fortuna III, machado, arco, 16 diamantes, 2 netherites, totem e 4 equipamentos aleatórios (Épicos e Raros)</li>
-      </ul>
-    </div>
-    <div class="cartao rounded-2xl border-fuchsia-500/40 p-7 shadow-brasa">
-      <p class="text-xs font-semibold uppercase tracking-widest text-fuchsia-300">Título superior</p>
-      <h3 class="font-display text-3xl font-black text-fuchsia-300">Conde</h3>
-      <ul class="mt-5 space-y-2 text-sm text-stone-300">
-        <li>✦ Tag <strong class="text-fuchsia-300">[Conde]</strong> e <strong>todos</strong> os benefícios do Barão, incluindo os kits dele</li>
-        <li>✦ <strong>Kit diário:</strong> o dobro de recursos, 12 diamantes, maçã encantada e 2 equipamentos (Épico e Raro)</li>
-        <li>✦ <strong>Kit semanal:</strong> armadura de netherite Proteção IV, espada Afiação V, ferramentas de netherite, arco Força V, élitros, 32 diamantes, 4 netherites, 3 totens, shulker e 4 equipamentos (2 Míticos e 2 Épicos)</li>
-      </ul>
-    </div>
-  </div>
-  <p class="mt-6 text-sm text-stone-400">Para adquirir um título, chame a equipe no <a class="text-sangue-300 underline" href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener">Discord</a>. Os kits ficam em <code class="cmd">/kit</code>.</p>
-</section>
-
-<!-- VOTAR + INDICAR -->
-<section id="votar" class="scroll-mt-20 border-y border-sangue-900/50 bg-noite-950/60">
-  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-[1.3fr_1fr]">
-    <div>
-      <p class="text-sm font-semibold uppercase tracking-widest text-sangue-400">Todo dia</p>
-      <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Vote e ganhe chaves</h2>
-      <p class="mt-3 text-stone-300">Cada voto entrega uma <strong>chave</strong> de caixa. Use seu nick exato no site e esteja online. No jogo, <code class="cmd">/vote</code> mostra tudo.</p>
-      <div class="mt-6 grid gap-3 sm:grid-cols-2">
-        <a class="cartao flex items-center justify-between rounded-xl p-4 hover:shadow-brasa" href="https://minecraft-mp.com/server/368289/vote/" target="_blank" rel="noopener"><span class="font-semibold text-white">Minecraft-MP</span><span class="text-sangue-300">Votar →</span></a>
-        <a class="cartao flex items-center justify-between rounded-xl p-4 hover:shadow-brasa" href="https://minecraftservers.org/vote/697506" target="_blank" rel="noopener"><span class="font-semibold text-white">MinecraftServers.org</span><span class="text-sangue-300">Votar →</span></a>
-        <a class="cartao flex items-center justify-between rounded-xl p-4 hover:shadow-brasa" href="https://minecraft-server-list.com/server/525938/vote/" target="_blank" rel="noopener"><span class="font-semibold text-white">Minecraft Server List</span><span class="text-sangue-300">Votar →</span></a>
-        <a class="cartao flex items-center justify-between rounded-xl p-4 hover:shadow-brasa" href="https://minecraft.buzz/vote/pacto-carmesim" target="_blank" rel="noopener"><span class="font-semibold text-white">Minecraft.Buzz</span><span class="text-sangue-300">Votar →</span></a>
-      </div>
-    </div>
-    <div class="cartao rounded-2xl p-6">
-      <h3 class="font-display text-2xl font-bold text-ouro-300">🤝 Chame seus amigos</h3>
-      <p class="mt-3 text-sm text-stone-300">Seu amigo entrou? Peça para ele digitar <code class="cmd">/refer SeuNick</code> (o seu nick exato) nos primeiros <strong>2 dias</strong>.</p>
-      <ul class="mt-4 space-y-2 text-sm">
-        <li class="flex justify-between gap-3 border-b border-sangue-900/60 pb-2"><span class="text-stone-300">Você</span><span class="text-right text-ouro-300">C$ 3.000 · chave · equipamento Raro</span></li>
-        <li class="flex justify-between gap-3 border-b border-sangue-900/60 pb-2"><span class="text-stone-300">Seu amigo</span><span class="text-right text-ouro-300">C$ 1.500 · chave</span></li>
-        <li class="flex justify-between gap-3 border-b border-sangue-900/60 pb-2"><span class="text-stone-300">5 convites</span><span class="text-right text-fuchsia-300">C$ 10.000 · equipamento Épico</span></li>
-        <li class="flex justify-between gap-3"><span class="text-stone-300">10 convites</span><span class="text-right text-red-400">C$ 25.000 · equipamento Mítico</span></li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- COMANDOS -->
-<section id="comandos" class="mx-auto max-w-6xl scroll-mt-20 px-4 py-16">
-  <p class="text-sm font-semibold uppercase tracking-widest text-sangue-400">Consulta rápida</p>
-  <h2 class="mt-2 font-display text-3xl font-bold text-white md:text-4xl">Comandos úteis</h2>
-  <div class="mt-8 overflow-hidden rounded-2xl border border-sangue-900/60">
-    <table class="w-full text-left text-sm">
-      <thead class="bg-sangue-950/80 text-xs uppercase tracking-wider text-stone-400"><tr><th class="px-4 py-3">Comando</th><th class="px-4 py-3">Para que serve</th></tr></thead>
-      <tbody class="divide-y divide-sangue-900/40 bg-noite-950/50">
-        <tr><td class="px-4 py-3"><code class="cmd">/register</code> · <code class="cmd">/login</code></td><td class="px-4 py-3 text-stone-300">Criar sua senha e entrar na conta</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/tutorial</code></td><td class="px-4 py-3 text-stone-300">Ver ou retomar o tutorial do Valerius</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/missoes</code></td><td class="px-4 py-3 text-stone-300">Ver seus contratos com o Corvin</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/rtp</code></td><td class="px-4 py-3 text-stone-300">Ir para um lugar aleatório do survival</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/claim</code></td><td class="px-4 py-3 text-stone-300">Proteger o chunk onde você está</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/rankup</code></td><td class="px-4 py-3 text-stone-300">Ver e subir de rank (libera mais chunks)</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/kit</code></td><td class="px-4 py-3 text-stone-300">Kits disponíveis para você</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/shop</code> · <code class="cmd">/mercado</code></td><td class="px-4 py-3 text-stone-300">Loja do servidor</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/sf guide</code></td><td class="px-4 py-3 text-stone-300">Guia do Slimefun</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/mcstats</code> · <code class="cmd">/mctop</code></td><td class="px-4 py-3 text-stone-300">Suas habilidades e o ranking</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/v show</code> · <code class="cmd">/ww check</code></td><td class="px-4 py-3 text-stone-300">Condição de vampiro ou lobisomem</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/vote</code></td><td class="px-4 py-3 text-stone-300">Links de voto e recompensas</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/refer Nick</code></td><td class="px-4 py-3 text-stone-300">Dizer quem te convidou (até 2 dias)</td></tr>
-        <tr><td class="px-4 py-3"><code class="cmd">/ticket create</code> · <code class="cmd">/tickets</code></td><td class="px-4 py-3 text-stone-300">Pedir ajuda à equipe e acompanhar</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- REGRAS + STAFF -->
-<section id="regras" class="scroll-mt-20 border-t border-sangue-900/50 bg-noite-950/60">
-  <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 lg:grid-cols-2">
-    <div>
-      <p class="text-sm font-semibold uppercase tracking-widest text-sangue-400">Convivência</p>
-      <h2 class="mt-2 font-display text-3xl font-bold text-white">Regras básicas</h2>
-      <div class="mt-6 space-y-3">
-        <details class="cartao rounded-xl p-4"><summary class="flex items-center gap-3 font-semibold text-white"><span class="seta text-sangue-400 transition">▶</span>Sem hacks, mods de vantagem ou bugs</summary><p class="mt-3 text-sm text-stone-300">O servidor tem anticheat. X-ray, fly, killaura e exploração de bugs levam a punição. Achou um bug? Abra um ticket.</p></details>
-        <details class="cartao rounded-xl p-4"><summary class="flex items-center gap-3 font-semibold text-white"><span class="seta text-sangue-400 transition">▶</span>Respeite todos os jogadores</summary><p class="mt-3 text-sm text-stone-300">Nada de ofensas, preconceito, ameaças ou spam no chat.</p></details>
-        <details class="cartao rounded-xl p-4"><summary class="flex items-center gap-3 font-semibold text-white"><span class="seta text-sangue-400 transition">▶</span>Respeite terrenos alheios</summary><p class="mt-3 text-sm text-stone-300">Deixe 2 chunks livres entre terrenos de donos diferentes e não tente prejudicar construções de outros.</p></details>
-        <details class="cartao rounded-xl p-4"><summary class="flex items-center gap-3 font-semibold text-white"><span class="seta text-sangue-400 transition">▶</span>Uma conta por pessoa</summary><p class="mt-3 text-sm text-stone-300">Contas extras para farmar votos, indicações ou kits são punidas.</p></details>
-        <details class="cartao rounded-xl p-4"><summary class="flex items-center gap-3 font-semibold text-white"><span class="seta text-sangue-400 transition">▶</span>Nunca compartilhe sua senha</summary><p class="mt-3 text-sm text-stone-300">Ninguém da equipe vai pedir sua senha, nem no jogo nem no Discord.</p></details>
-      </div>
-    </div>
-    <div class="cartao self-start rounded-2xl p-7">
-      <p class="text-sm font-semibold uppercase tracking-widest text-fuchsia-300">Estamos recrutando</p>
-      <h2 class="mt-2 font-display text-3xl font-bold text-white">Faça parte da equipe</h2>
-      <p class="mt-3 text-stone-300">Quer ajudar a cuidar do Pacto? Abra um <strong>ticket no Discord</strong> e conte por que você seria um bom membro da equipe.</p>
-      <ul class="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
-        <li class="rounded-full bg-sky-900/50 px-3 py-1 text-sky-200">Helper</li>
-        <li class="rounded-full bg-purple-900/50 px-3 py-1 text-purple-200">Moderador</li>
-      </ul>
-      <a href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-2 rounded-lg bg-[#5865F2] px-5 py-3 font-semibold text-white hover:bg-[#4752c4]">Abrir ticket no Discord</a>
-      <p class="mt-4 text-sm text-stone-400">Precisa de ajuda no jogo? Fale com a <span class="text-sky-300">Helena</span> no spawn ou use <code class="cmd">/ticket create</code>.</p>
-    </div>
-  </div>
-</section>
 </main>
 
-<footer class="border-t border-sangue-900/60 bg-noite-950">
-  <div class="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-10 text-center text-sm text-stone-400">
-    <img src="favicon.png" alt="" class="h-10 w-10">
-    <p class="font-display text-lg texto-ouro">Pacto Carmesim</p>
-    <p>IP: <span class="font-mono text-stone-300">enx-cirion-81.enx.host:10385</span> · <a class="text-sangue-300 hover:underline" href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener">Discord</a></p>
-    <p class="text-xs text-stone-500">Servidor não oficial. Não é afiliado à Mojang Studios ou à Microsoft.</p>
+<footer class="camada mt-10 border-t border-sangue-900/60 bg-noite-950/90">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 py-12 md:grid-cols-3">
+    <div>
+      <div class="flex items-center gap-3"><img src="favicon.png" alt="" class="h-10 w-10"><span class="font-display text-xl texto-ouro">Pacto Carmesim</span></div>
+      <p class="mt-3 text-sm text-stone-400">Servidor brasileiro de Survival RPG. A noite tem dono. Escolha seu lado.</p>
+      <button data-copiar="enx-cirion-81.enx.host:10385" class="botao mt-4 inline-flex items-center gap-2 rounded-lg border border-ouro-500/40 px-3 py-2 font-mono text-xs text-ouro-300"><span>enx-cirion-81.enx.host:10385</span><span data-rotulo class="rounded bg-sangue-800 px-2 py-0.5 font-sans text-white">Copiar</span></button>
+    </div>
+    <div><p class="font-display text-sm uppercase tracking-widest text-stone-400">Páginas</p><ul class="mt-3 grid grid-cols-2 gap-2 text-sm text-stone-300"><li><a class="hover:text-sangue-300" href="index.html">Início</a></li><li><a class="hover:text-sangue-300" href="comecar.html">Começar</a></li><li><a class="hover:text-sangue-300" href="mundo.html">O Mundo</a></li><li><a class="hover:text-sangue-300" href="racas.html">Raças</a></li><li><a class="hover:text-sangue-300" href="slimefun.html">Slimefun</a></li><li><a class="hover:text-sangue-300" href="sistemas.html">Sistemas</a></li><li><a class="hover:text-sangue-300" href="nobreza.html">Nobreza</a></li><li><a class="hover:text-sangue-300" href="votar.html">Votar</a></li><li><a class="hover:text-sangue-300" href="comandos.html">Comandos</a></li><li><a class="hover:text-sangue-300" href="regras.html">Regras</a></li></ul></div>
+    <div><p class="font-display text-sm uppercase tracking-widest text-stone-400">Comunidade</p>
+      <a href="https://discord.gg/6EdaqaVm8n" target="_blank" rel="noopener" class="botao botao-discord mt-3 inline-flex items-center gap-2 rounded-lg px-4 py-2 font-semibold text-white"><svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.5 0L8.6 3a19.7 19.7 0 0 0-4.9 1.4C.6 9-.3 13.6.1 18.1a19.9 19.9 0 0 0 6 3l1.3-2.1a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.8 19.8 0 0 0 6-3c.5-5.2-.8-9.7-3.6-13.7ZM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>discord.gg/6EdaqaVm8n</a>
+      <p class="mt-4 text-xs text-stone-500">Servidor não oficial. Não é afiliado à Mojang Studios ou à Microsoft.</p></div>
   </div>
 </footer>
-
-<script>
-  const btn = document.getElementById('menuBtn'), menu = document.getElementById('menu');
-  btn.addEventListener('click', () => { const aberto = menu.classList.toggle('hidden') === false; menu.classList.toggle('flex', aberto); btn.setAttribute('aria-expanded', aberto); });
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { if (window.innerWidth < 768) { menu.classList.add('hidden'); menu.classList.remove('flex'); btn.setAttribute('aria-expanded', false); } }));
-  document.getElementById('copiarIp').addEventListener('click', async () => {
-    const ip = document.getElementById('ipTexto').textContent, rot = document.getElementById('copiarRotulo');
-    try { await navigator.clipboard.writeText(ip); rot.textContent = 'Copiado!'; }
-    catch (e) { const t = document.createElement('textarea'); t.value = ip; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); rot.textContent = 'Copiado!'; } catch (_) { rot.textContent = 'Copie acima'; } t.remove(); }
-    setTimeout(() => rot.textContent = 'Copiar', 2000);
-  });
-</script>
+<button id="topo" class="botao botao-sangue fixed bottom-5 right-5 z-40 grid h-11 w-11 place-items-center rounded-full text-white opacity-0 pointer-events-none transition-opacity" aria-label="Voltar ao topo">↑</button>
+<script src="site.js"></script>
 </body>
 </html>
