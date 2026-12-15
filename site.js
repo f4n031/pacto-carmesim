@@ -94,8 +94,8 @@
     const nova = (inicio) => ({ x: Math.random() * W, y: inicio ? Math.random() * H : H + 20, r: (Math.random() * 1.8 + .6) * dpr, vy: (Math.random() * .5 + .2) * dpr, vx: (Math.random() - .5) * .3 * dpr, a: Math.random() * .6 + .25, f: Math.random() * Math.PI * 2, ouro: Math.random() < .25 });
     for (let i = 0; i < qtd; i++) ps.push(nova(true));
     // neve
-    const qtdNeve = innerWidth < 640 ? 45 : 110;
-    const floco = (inicio) => { const desenho = Math.random() < .55; return { x: Math.random() * W, y: inicio ? Math.random() * H : -20, desenho, r: desenho ? (Math.random() * 4 + 3) * dpr : (Math.random() * 1.4 + .4) * dpr, vy: (Math.random() * .6 + .25) * dpr, f: Math.random() * Math.PI * 2, df: Math.random() * .015 + .005, amp: (Math.random() * .5 + .15) * dpr, a: Math.random() * .45 + .3, rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .01 }; };
+    const qtdNeve = innerWidth < 640 ? 70 : 170;
+    const floco = (inicio) => { const desenho = Math.random() < .07; return { x: Math.random() * W, y: inicio ? Math.random() * H : -20, desenho, r: desenho ? (Math.random() * 4 + 3) * dpr : (Math.random() * 1.4 + .4) * dpr, vy: (Math.random() * .6 + .25) * dpr, f: Math.random() * Math.PI * 2, df: Math.random() * .015 + .005, amp: (Math.random() * .5 + .15) * dpr, a: Math.random() * .45 + .3, rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .01 }; };
     const desenhaFloco = (s) => {
       ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot);
       ctx.strokeStyle = `rgba(235,245,255,${s.a})`; ctx.lineWidth = Math.max(1, s.r / 5); ctx.lineCap = 'round';
