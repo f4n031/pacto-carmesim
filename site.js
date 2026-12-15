@@ -93,10 +93,20 @@
     const qtd = innerWidth < 640 ? 28 : 60;
     const nova = (inicio) => ({ x: Math.random() * W, y: inicio ? Math.random() * H : H + 20, r: (Math.random() * 1.8 + .6) * dpr, vy: (Math.random() * .5 + .2) * dpr, vx: (Math.random() - .5) * .3 * dpr, a: Math.random() * .6 + .25, f: Math.random() * Math.PI * 2, ouro: Math.random() < .25 });
     for (let i = 0; i < qtd; i++) ps.push(nova(true));
+    // neve
+    const qtdNeve = innerWidth < 640 ? 45 : 110;
+    const floco = (inicio) => ({ x: Math.random() * W, y: inicio ? Math.random() * H : -10, r: (Math.random() * 1.4 + .4) * dpr, vy: (Math.random() * .6 + .25) * dpr, f: Math.random() * Math.PI * 2, df: Math.random() * .015 + .005, amp: (Math.random() * .5 + .15) * dpr, a: Math.random() * .5 + .25 });
+    const neve = []; for (let i = 0; i < qtdNeve; i++) neve.push(floco(true));
     let visivel = true; document.addEventListener('visibilitychange', () => visivel = !document.hidden);
     const loop = () => {
       if (visivel) {
         ctx.clearRect(0, 0, W, H);
+        for (const s of neve) {
+          s.y += s.vy; s.f += s.df; s.x += Math.sin(s.f) * s.amp;
+          if (s.y > H + 10) Object.assign(s, floco(false));
+          if (s.x > W + 10) s.x = -10; else if (s.x < -10) s.x = W + 10;
+          ctx.fillStyle = `rgba(255,255,255,${s.a})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+        }
         for (const p of ps) {
           p.y -= p.vy; p.f += .02; p.x += p.vx + Math.sin(p.f) * .25 * dpr;
           if (p.y < -20) Object.assign(p, nova(false));
