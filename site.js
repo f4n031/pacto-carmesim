@@ -95,7 +95,19 @@
     for (let i = 0; i < qtd; i++) ps.push(nova(true));
     // neve
     const qtdNeve = innerWidth < 640 ? 45 : 110;
-    const floco = (inicio) => ({ x: Math.random() * W, y: inicio ? Math.random() * H : -10, r: (Math.random() * 1.4 + .4) * dpr, vy: (Math.random() * .6 + .25) * dpr, f: Math.random() * Math.PI * 2, df: Math.random() * .015 + .005, amp: (Math.random() * .5 + .15) * dpr, a: Math.random() * .5 + .25 });
+    const floco = (inicio) => { const desenho = Math.random() < .55; return { x: Math.random() * W, y: inicio ? Math.random() * H : -20, desenho, r: desenho ? (Math.random() * 4 + 3) * dpr : (Math.random() * 1.4 + .4) * dpr, vy: (Math.random() * .6 + .25) * dpr, f: Math.random() * Math.PI * 2, df: Math.random() * .015 + .005, amp: (Math.random() * .5 + .15) * dpr, a: Math.random() * .45 + .3, rot: Math.random() * Math.PI, vr: (Math.random() - .5) * .01 }; };
+    const desenhaFloco = (s) => {
+      ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.rot);
+      ctx.strokeStyle = `rgba(235,245,255,${s.a})`; ctx.lineWidth = Math.max(1, s.r / 5); ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let k = 0; k < 6; k++) {
+        ctx.moveTo(0, 0); ctx.lineTo(0, -s.r);
+        ctx.moveTo(0, -s.r * .55); ctx.lineTo(-s.r * .28, -s.r * .8);
+        ctx.moveTo(0, -s.r * .55); ctx.lineTo(s.r * .28, -s.r * .8);
+        ctx.rotate(Math.PI / 3);
+      }
+      ctx.stroke(); ctx.restore();
+    };
     const neve = []; for (let i = 0; i < qtdNeve; i++) neve.push(floco(true));
     let visivel = true; document.addEventListener('visibilitychange', () => visivel = !document.hidden);
     const loop = () => {
@@ -103,9 +115,10 @@
         ctx.clearRect(0, 0, W, H);
         for (const s of neve) {
           s.y += s.vy; s.f += s.df; s.x += Math.sin(s.f) * s.amp;
-          if (s.y > H + 10) Object.assign(s, floco(false));
-          if (s.x > W + 10) s.x = -10; else if (s.x < -10) s.x = W + 10;
-          ctx.fillStyle = `rgba(255,255,255,${s.a})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill();
+          if (s.y > H + 20) Object.assign(s, floco(false));
+          if (s.x > W + 20) s.x = -20; else if (s.x < -20) s.x = W + 20;
+          if (s.desenho) { s.rot += s.vr; desenhaFloco(s); }
+          else { ctx.fillStyle = `rgba(255,255,255,${s.a})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.fill(); }
         }
         for (const p of ps) {
           p.y -= p.vy; p.f += .02; p.x += p.vx + Math.sin(p.f) * .25 * dpr;
